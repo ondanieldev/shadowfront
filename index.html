@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Shadowfront</title>
+<style>
+  :root {
+    --bg: #101011;
+    --panel: #17171a;
+    --panel-2: #1d1d22;
+    --border: #2a2a32;
+    --text: #e9e9ee;
+    --muted: #9b9ba6;
+    --accent: #6aa1ff;
+    --rally: #4fa3ff;
+    --attack: #ff5a5a;
+    --defend: #ffc24a;
+    --team-a: #3ec77a;
+    --team-b: #4fa3ff;
+    --team-c: #e878d5;
+    --ours: #4fa3ff;
+    --g-yellow: #f4b740;
+    --g-purple: #b052d9;
+    --g-orange: #ff7a2b;
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font: 14px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, system-ui, sans-serif;
+  }
+  main {
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 32px 24px 64px;
+  }
+  header.title {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 12px;
+    margin-bottom: 24px;
+  }
+  header.title h1 {
+    margin: 0;
+    font-size: 28px;
+    letter-spacing: 0.5px;
+  }
+  header.title .sub {
+    color: var(--muted);
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+  }
+  h2 {
+    font-size: 18px;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: var(--accent);
+    border-left: 3px solid var(--accent);
+    padding-left: 10px;
+    margin: 32px 0 14px;
+  }
+  h3 {
+    font-size: 14px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--text);
+    margin: 20px 0 8px;
+  }
+  p, ul, ol { margin: 8px 0; }
+  ul, ol { padding-left: 20px; }
+  li { margin: 4px 0; }
+  strong { color: #fff; letter-spacing: 0.3px; }
+  em { color: var(--muted); font-style: normal; }
+  .grid-2 {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 20px;
+    align-items: start;
+  }
+  .grid-2.reverse { grid-template-columns: 1fr 1.2fr; }
+  @media (max-width: 760px) {
+    .grid-2, .grid-2.reverse { grid-template-columns: 1fr; }
+  }
+  figure {
+    margin: 0;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 8px;
+  }
+  figure img {
+    width: 100%;
+    height: auto;
+    display: block;
+    border-radius: 6px;
+  }
+  figure figcaption {
+    color: var(--muted);
+    font-size: 12px;
+    text-align: center;
+    margin-top: 6px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+    margin: 8px 0;
+  }
+  th, td {
+    padding: 10px 12px;
+    text-align: left;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+  }
+  tr:last-child td { border-bottom: 0; }
+  th {
+    background: var(--panel-2);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: var(--muted);
+  }
+  .legend {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 8px;
+    margin: 8px 0;
+  }
+  .legend .chip {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 8px 10px;
+    font-size: 13px;
+  }
+  .swatch {
+    width: 12px;
+    height: 12px;
+    transform: rotate(45deg);
+    border: 2px solid var(--ours);
+    flex: none;
+  }
+  .swatch.ours { border-color: var(--ours); }
+  .swatch.g-yellow { border-color: var(--g-yellow); }
+  .swatch.g-purple { border-color: var(--g-purple); }
+  .swatch.g-orange { border-color: var(--g-orange); }
+  .sig {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-size: 12px;
+  }
+  .sig .dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    display: inline-block;
+  }
+  .sig.rally .dot { background: var(--rally); }
+  .sig.attack .dot { background: var(--attack); }
+  .sig.defend .dot { background: var(--defend); }
+  .pill {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 999px;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 1.2px;
+    font-weight: 600;
+    background: var(--panel-2);
+    border: 1px solid var(--border);
+    color: var(--muted);
+    margin-right: 6px;
+  }
+  .pill.a { color: var(--team-a); border-color: var(--team-a); }
+  .pill.b { color: var(--team-b); border-color: var(--team-b); }
+  .pill.c { color: var(--team-c); border-color: var(--team-c); }
+  .callout {
+    background: var(--panel);
+    border-left: 3px solid var(--accent);
+    border-radius: 6px;
+    padding: 10px 14px;
+    color: var(--muted);
+    font-size: 13px;
+    margin: 10px 0;
+  }
+  .phase {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 14px 16px;
+    margin: 12px 0;
+  }
+  .phase h3 { margin-top: 0; }
+  .col-img-text {
+    display: grid;
+    grid-template-columns: 240px 1fr;
+    gap: 16px;
+    align-items: start;
+  }
+  @media (max-width: 600px) {
+    .col-img-text { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+<main>
+
+<header class="title">
+  <h1>SHADOWFRONT</h1>
+  <span class="sub">Battle Briefing</span>
+</header>
+
+<!-- ============== HOW IT WORKS ============== -->
+<h2>How it works</h2>
+
+<div class="grid-2">
+  <div>
+    <ul>
+      <li>4 <strong>GUILDS</strong> compete to control <strong>VAULTS</strong>, which give points per second once occupied.</li>
+      <li>Each guild fields <strong>20 PARTICIPANTS</strong> + <strong>10 SUBSTITUTES</strong>. Substitutes can only join <em>after</em> the event starts, once a main participant drops.</li>
+      <li>All 30 must be ready <strong>30 MINUTES</strong> before the event.</li>
+      <li>10 <strong>VAULTS</strong> on the map: <strong>2 CENTRAL VAULTS</strong> (high points) and <strong>8 LESSER VAULTS</strong> (low points).</li>
+      <li><strong>OCCUPATION</strong>: the guild with more <strong>FLEETS</strong> on a vault has a faster <strong>OCCUPATION RATE</strong> and takes it. An occupied vault has <strong>HITPOINTS</strong> — drop them to 0 to make it untaken again.</li>
+      <li><strong>PVP</strong> is on. <strong>FLEETS</strong> can't be repaired. Destroyed fleets respawn at our <strong>OUTPOST</strong> with a temporary speed bonus.</li>
+    </ul>
+  </div>
+  <figure>
+    <img src="images/01-initial-map.png" alt="Initial map: arena with 4 outposts, 2 central vaults, 8 lesser vaults" />
+    <figcaption>Initial map</figcaption>
+  </figure>
+</div>
+
+<h3>Outposts</h3>
+<div class="legend">
+  <div class="chip"><span class="swatch ours"></span><strong>OUR OUTPOST</strong></div>
+  <div class="chip"><span class="swatch g-yellow"></span>Enemy guild</div>
+  <div class="chip"><span class="swatch g-purple"></span>Enemy guild</div>
+  <div class="chip"><span class="swatch g-orange"></span>Enemy guild</div>
+</div>
+
+<h3>Signals — issued by <strong>COMMANDERS</strong></h3>
+<table>
+  <thead>
+    <tr><th>Signal</th><th>Meaning</th></tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><span class="sig rally"><span class="dot"></span>RALLY</span></td>
+      <td>Move to an untaken vault and occupy it.</td>
+    </tr>
+    <tr>
+      <td><span class="sig attack"><span class="dot"></span>ATTACK</span></td>
+      <td>Move to an enemy vault and drop its hitpoints to 0.</td>
+    </tr>
+    <tr>
+      <td><span class="sig defend"><span class="dot"></span>DEFEND</span></td>
+      <td>Protect our vault from attackers.</td>
+    </tr>
+  </tbody>
+</table>
+
+<!-- ============== STRATEGY ============== -->
+<h2>Strategy</h2>
+
+<div class="callout">The event rewards <strong>PRESSURE</strong> and <strong>COORDINATION</strong>, not raw strength. The strongest guild loses if it spreads thin.</div>
+
+<ul>
+  <li><strong>STAY NEAR OUR OUTPOST</strong> — vaults close to base let destroyed fleets respawn and return fast.</li>
+  <li><strong>MINIMISE TRAVEL</strong> — prefer nearby vaults or weak enemy bases over distant ones.</li>
+  <li><strong>DON'T OVEREXTEND</strong> — never occupy too many vaults at once and never let participants act alone.</li>
+  <li><strong>LET ENEMIES FIGHT</strong> — if two other guilds engage each other, stay out and clean up the leftovers.</li>
+  <li><strong>VAULT DISCIPLINE</strong> (applies to <strong>RALLY</strong> and <strong>DEFEND</strong>):
+    <ul>
+      <li>Stay inside the vault circle.</li>
+      <li>Don't chase enemies out — wait for them to come in, then attack or push them away.</li>
+    </ul>
+  </li>
+</ul>
+
+<div class="grid-2">
+  <figure>
+    <img src="images/06-example-defend.png" alt="Defend example: Commander B signals to defend a Lesser Vault, Team B intercepts" />
+    <figcaption>Defend example — Commander B signals, Team B intercepts</figcaption>
+  </figure>
+  <figure>
+    <img src="images/07-example-attack.png" alt="Attack example: Commander C signals to attack a Lesser Vault, Team C strikes" />
+    <figcaption>Attack example — Commander C signals, Team C strikes</figcaption>
+  </figure>
+</div>
+
+<!-- ============== TEAMS ============== -->
+<h2>Teams</h2>
+
+<p>Each team reacts <strong>only</strong> to its own <strong>COMMANDER</strong>'s signals. One chat group per team.</p>
+
+<table>
+  <thead>
+    <tr><th>Team</th><th>Size</th><th>Role</th></tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><span class="pill a">TEAM A</span></td>
+      <td>12 (incl. Commander)</td>
+      <td>Core — rally / attack / focused on defending <strong>CENTRAL VAULTS</strong>.</td>
+    </tr>
+    <tr>
+      <td><span class="pill b">TEAM B</span></td>
+      <td>5 (incl. Commander)</td>
+      <td>Supports <strong>TEAM A</strong> when needed; otherwise takes nearby <strong>LESSER VAULTS</strong>.</td>
+    </tr>
+    <tr>
+      <td><span class="pill c">TEAM C</span></td>
+      <td>3 (incl. Commander)</td>
+      <td>Mobile — farthest vaults, flanking ambushes, reinforce where needed.</td>
+    </tr>
+  </tbody>
+</table>
+
+<!-- ============== PHASES ============== -->
+<h2>Phases</h2>
+
+<div class="phase">
+  <h3><span class="pill" style="color:var(--accent);border-color:var(--accent);">PHASE 0</span> Occupy the nearest <strong>CENTRAL VAULT</strong></h3>
+  <div class="grid-2">
+    <div>
+      <p><strong>GOAL</strong> — get more fleets on the target central vault than any other guild.</p>
+      <p><strong>PLAN</strong></p>
+      <ol>
+        <li>One or more participants of <strong>TEAM C</strong> grab the <strong>LESSER VAULT</strong> nearest the target central vault.</li>
+        <li>Everyone else moves directly to the central vault.</li>
+        <li>The lone participant(s) rejoin the central vault as soon as the lesser one is secured.</li>
+      </ol>
+    </div>
+    <figure>
+      <img src="images/05-phase-0.png" alt="Phase 0: arrows from our outpost — one direct to central vault, one via the nearest lesser vault" />
+      <figcaption>Phase 0 — opening moves</figcaption>
+    </figure>
+  </div>
+</div>
+
+<div class="phase">
+  <h3><span class="pill" style="color:var(--accent);border-color:var(--accent);">PHASE 1</span> React to <strong>COMMANDER</strong> signals</h3>
+  <p><strong>GOAL</strong> — occupy the next nearest <strong>LESSER VAULTS</strong> and adapt to enemy behaviour.</p>
+  <p><strong>DEFAULT POSTURE</strong></p>
+  <ul>
+    <li><span class="pill a">TEAM A</span> holds the central vault.</li>
+    <li><span class="pill b">TEAM B</span> moves together to take nearby lesser vaults.</li>
+    <li><span class="pill c">TEAM C</span> flexes — occupy, ambush, or reinforce as commanders direct.</li>
+  </ul>
+</div>
+
+<div class="phase">
+  <h3><span class="pill" style="color:var(--accent);border-color:var(--accent);">PHASE 2</span> <strong>AWAKENING</strong></h3>
+  <ul>
+    <li>From <strong>10 MINUTES IN</strong>, 2 <strong>LESSER VAULTS</strong> and 1 <strong>CENTRAL VAULT</strong> periodically enter an <strong>AWAKENING STATE</strong>.</li>
+    <li>When the countdown ends, whoever holds the vault receives a <strong>LARGE POINT BURST</strong> — game-changing.</li>
+    <li><strong>PRIORITY</strong>: hold the majority of awakening vaults and protect them above non-awakening ones.</li>
+    <li><strong>REPAIR MODULES</strong> spawn around awakening vaults — collect them to repair fleets.</li>
+  </ul>
+</div>
+
+</main>
+</body>
+</html>
