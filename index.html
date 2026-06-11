@@ -43,17 +43,50 @@
     border-bottom: 1px solid var(--border);
     padding-bottom: 12px;
     margin-bottom: 24px;
+    gap: 16px;
+    flex-wrap: wrap;
   }
   header.title h1 {
     margin: 0;
     font-size: 28px;
     letter-spacing: 0.5px;
   }
+  header.title .right {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
   header.title .sub {
     color: var(--muted);
     font-size: 12px;
     text-transform: uppercase;
     letter-spacing: 1.5px;
+  }
+  .lang-switch {
+    display: inline-flex;
+    gap: 2px;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: 2px;
+    background: var(--panel-2);
+  }
+  .lang-btn {
+    background: transparent;
+    color: var(--muted);
+    border: 0;
+    border-radius: 999px;
+    padding: 4px 10px;
+    font: inherit;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    cursor: pointer;
+  }
+  .lang-btn:hover { color: var(--text); }
+  .lang-btn.active {
+    background: var(--accent);
+    color: var(--bg);
   }
   h2 {
     font-size: 18px;
@@ -224,69 +257,75 @@
 
 <header class="title">
   <h1>SHADOWFRONT</h1>
-  <span class="sub">Battle Briefing</span>
+  <div class="right">
+    <span class="sub" data-i18n="header.sub">Battle Briefing</span>
+    <div class="lang-switch" role="group" aria-label="Language">
+      <button class="lang-btn" type="button" data-lang="en">EN</button>
+      <button class="lang-btn" type="button" data-lang="pt">PT-BR</button>
+    </div>
+  </div>
 </header>
 
 <!-- ============== HOW IT WORKS ============== -->
-<h2>How it works</h2>
+<h2 data-i18n="h2.howItWorks">How it works</h2>
 
 <div class="grid-2">
   <div>
     <ul>
-      <li>4 <strong>GUILDS</strong> compete to control <strong>VAULTS</strong>, which give points per second once occupied.</li>
-      <li>Each guild fields <strong>20 PARTICIPANTS</strong> + <strong>10 SUBSTITUTES</strong>. Substitutes can only join <em>after</em> the event starts, once a main participant drops.</li>
-      <li>All 30 must be ready <strong>30 MINUTES</strong> before the event.</li>
-      <li>10 <strong>VAULTS</strong> on the map: <strong>2 CENTRAL VAULTS</strong> (high points) and <strong>8 LESSER VAULTS</strong> (low points).</li>
-      <li><strong>OCCUPATION</strong>: the guild with more <strong>FLEETS</strong> on a vault has a faster <strong>OCCUPATION RATE</strong> and takes it. An occupied vault has <strong>HITPOINTS</strong> — drop them to 0 to make it untaken again.</li>
-      <li><strong>PVP</strong> is on. <strong>FLEETS</strong> can't be repaired. Destroyed fleets respawn at our <strong>OUTPOST</strong> with a temporary speed bonus.</li>
+      <li data-i18n="hiw.b1">4 <strong>GUILDS</strong> compete to control <strong>VAULTS</strong>, which give points per second once occupied.</li>
+      <li data-i18n="hiw.b2">Each guild fields <strong>20 PARTICIPANTS</strong> + <strong>10 SUBSTITUTES</strong>. Substitutes can only join <em>after</em> the event starts, once a main participant drops.</li>
+      <li data-i18n="hiw.b3">All 30 must be ready <strong>30 MINUTES</strong> before the event.</li>
+      <li data-i18n="hiw.b4">10 <strong>VAULTS</strong> on the map: <strong>2 CENTRAL VAULTS</strong> (high points) and <strong>8 LESSER VAULTS</strong> (low points).</li>
+      <li data-i18n="hiw.b5"><strong>OCCUPATION</strong>: the guild with more <strong>FLEETS</strong> on a vault has a faster <strong>OCCUPATION RATE</strong> and takes it. An occupied vault has <strong>HITPOINTS</strong> — drop them to 0 to make it untaken again.</li>
+      <li data-i18n="hiw.b6"><strong>PVP</strong> is on. <strong>FLEETS</strong> can't be repaired. Destroyed fleets respawn at our <strong>OUTPOST</strong> with a temporary speed bonus.</li>
     </ul>
   </div>
   <figure>
-    <img src="images/01-initial-map.png" alt="Initial map: arena with 4 outposts, 2 central vaults, 8 lesser vaults" />
-    <figcaption>Initial map</figcaption>
+    <img src="images/01-initial-map.png" data-i18n-alt="alt.initialMap" alt="Initial map: arena with 4 outposts, 2 central vaults, 8 lesser vaults" />
+    <figcaption data-i18n="cap.initialMap">Initial map</figcaption>
   </figure>
 </div>
 
-<h3>Outposts</h3>
+<h3 data-i18n="h3.outposts">Outposts</h3>
 <div class="legend">
-  <div class="chip"><span class="swatch ours"></span><strong>OUR OUTPOST</strong></div>
-  <div class="chip"><span class="swatch g-yellow"></span>Enemy guild</div>
-  <div class="chip"><span class="swatch g-purple"></span>Enemy guild</div>
-  <div class="chip"><span class="swatch g-orange"></span>Enemy guild</div>
+  <div class="chip"><span class="swatch ours"></span><span data-i18n="chip.ourOutpost"><strong>OUR OUTPOST</strong></span></div>
+  <div class="chip"><span class="swatch g-yellow"></span><span data-i18n="chip.enemyGuild">Enemy guild</span></div>
+  <div class="chip"><span class="swatch g-purple"></span><span data-i18n="chip.enemyGuild">Enemy guild</span></div>
+  <div class="chip"><span class="swatch g-orange"></span><span data-i18n="chip.enemyGuild">Enemy guild</span></div>
 </div>
 
-<h3>Signals — issued by <strong>COMMANDERS</strong></h3>
+<h3 data-i18n="h3.signals">Signals — issued by <strong>COMMANDERS</strong></h3>
 <table>
   <thead>
-    <tr><th>Signal</th><th>Meaning</th></tr>
+    <tr><th data-i18n="th.signal">Signal</th><th data-i18n="th.meaning">Meaning</th></tr>
   </thead>
   <tbody>
     <tr>
-      <td><span class="sig rally"><span class="dot"></span>RALLY</span></td>
-      <td>Move to an untaken vault and occupy it.</td>
+      <td><span class="sig rally"><span class="dot"></span><span data-i18n="sig.rally">RALLY</span></span></td>
+      <td data-i18n="sig.rally.meaning">Move to an untaken vault and occupy it.</td>
     </tr>
     <tr>
-      <td><span class="sig attack"><span class="dot"></span>ATTACK</span></td>
-      <td>Move to an enemy vault and drop its hitpoints to 0.</td>
+      <td><span class="sig attack"><span class="dot"></span><span data-i18n="sig.attack">ATTACK</span></span></td>
+      <td data-i18n="sig.attack.meaning">Move to an enemy vault and drop its hitpoints to 0.</td>
     </tr>
     <tr>
-      <td><span class="sig defend"><span class="dot"></span>DEFEND</span></td>
-      <td>Protect our vault from attackers.</td>
+      <td><span class="sig defend"><span class="dot"></span><span data-i18n="sig.defend">DEFEND</span></span></td>
+      <td data-i18n="sig.defend.meaning">Protect our vault from attackers.</td>
     </tr>
   </tbody>
 </table>
 
 <!-- ============== STRATEGY ============== -->
-<h2>Strategy</h2>
+<h2 data-i18n="h2.strategy">Strategy</h2>
 
-<div class="callout">The event rewards <strong>PRESSURE</strong> and <strong>COORDINATION</strong>, not raw strength. The strongest guild loses if it spreads thin.</div>
+<div class="callout" data-i18n="callout.strategy">The event rewards <strong>PRESSURE</strong> and <strong>COORDINATION</strong>, not raw strength. The strongest guild loses if it spreads thin.</div>
 
 <ul>
-  <li><strong>STAY NEAR OUR OUTPOST</strong> — vaults close to base let destroyed fleets respawn and return fast.</li>
-  <li><strong>MINIMISE TRAVEL</strong> — prefer nearby vaults or weak enemy bases over distant ones.</li>
-  <li><strong>DON'T OVEREXTEND</strong> — never occupy too many vaults at once and never let participants act alone.</li>
-  <li><strong>LET ENEMIES FIGHT</strong> — if two other guilds engage each other, stay out and clean up the leftovers.</li>
-  <li><strong>VAULT DISCIPLINE</strong> (applies to <strong>RALLY</strong> and <strong>DEFEND</strong>):
+  <li data-i18n="strat.b1"><strong>STAY NEAR OUR OUTPOST</strong> — vaults close to base let destroyed fleets respawn and return fast.</li>
+  <li data-i18n="strat.b2"><strong>MINIMISE TRAVEL</strong> — prefer nearby vaults or weak enemy bases over distant ones.</li>
+  <li data-i18n="strat.b3"><strong>DON'T OVEREXTEND</strong> — never occupy too many vaults at once and never let participants act alone.</li>
+  <li data-i18n="strat.b4"><strong>LET ENEMIES FIGHT</strong> — if two other guilds engage each other, stay out and clean up the leftovers.</li>
+  <li data-i18n="strat.b5"><strong>VAULT DISCIPLINE</strong> (applies to <strong>RALLY</strong> and <strong>DEFEND</strong>):
     <ul>
       <li>Stay inside the vault circle.</li>
       <li>Don't chase enemies out — wait for them to come in, then attack or push them away.</li>
@@ -296,86 +335,290 @@
 
 <div class="grid-2">
   <figure>
-    <img src="images/06-example-defend.png" alt="Defend example: Commander B signals to defend a Lesser Vault, Team B intercepts" />
-    <figcaption>Defend example — Commander B signals, Team B intercepts</figcaption>
+    <img src="images/06-example-defend.png" data-i18n-alt="alt.defendEx" alt="Defend example: Commander B signals to defend a Lesser Vault, Team B intercepts" />
+    <figcaption data-i18n="cap.defendEx">Defend example — Commander B signals, Team B intercepts</figcaption>
   </figure>
   <figure>
-    <img src="images/07-example-attack.png" alt="Attack example: Commander C signals to attack a Lesser Vault, Team C strikes" />
-    <figcaption>Attack example — Commander C signals, Team C strikes</figcaption>
+    <img src="images/07-example-attack.png" data-i18n-alt="alt.attackEx" alt="Attack example: Commander C signals to attack a Lesser Vault, Team C strikes" />
+    <figcaption data-i18n="cap.attackEx">Attack example — Commander C signals, Team C strikes</figcaption>
   </figure>
 </div>
 
 <!-- ============== TEAMS ============== -->
-<h2>Teams</h2>
+<h2 data-i18n="h2.teams">Teams</h2>
 
-<p>Each team reacts <strong>only</strong> to its own <strong>COMMANDER</strong>'s signals. One chat group per team.</p>
+<p data-i18n="teams.intro">Each team reacts <strong>only</strong> to its own <strong>COMMANDER</strong>'s signals. One chat group per team.</p>
 
 <table>
   <thead>
-    <tr><th>Team</th><th>Size</th><th>Role</th></tr>
+    <tr><th data-i18n="th.team">Team</th><th data-i18n="th.size">Size</th><th data-i18n="th.role">Role</th></tr>
   </thead>
   <tbody>
     <tr>
-      <td><span class="pill a">TEAM A</span></td>
-      <td>12 (incl. Commander)</td>
-      <td>Core — rally / attack / focused on defending <strong>CENTRAL VAULTS</strong>.</td>
+      <td><span class="pill a" data-i18n="pill.teamA">TEAM A</span></td>
+      <td data-i18n="team.a.size">12 (incl. Commander)</td>
+      <td data-i18n="team.a.role">Core — rally / attack / focused on defending <strong>CENTRAL VAULTS</strong>.</td>
     </tr>
     <tr>
-      <td><span class="pill b">TEAM B</span></td>
-      <td>5 (incl. Commander)</td>
-      <td>Supports <strong>TEAM A</strong> when needed; otherwise takes nearby <strong>LESSER VAULTS</strong>.</td>
+      <td><span class="pill b" data-i18n="pill.teamB">TEAM B</span></td>
+      <td data-i18n="team.b.size">5 (incl. Commander)</td>
+      <td data-i18n="team.b.role">Supports <strong>TEAM A</strong> when needed; otherwise takes nearby <strong>LESSER VAULTS</strong>.</td>
     </tr>
     <tr>
-      <td><span class="pill c">TEAM C</span></td>
-      <td>3 (incl. Commander)</td>
-      <td>Mobile — farthest vaults, flanking ambushes, reinforce where needed.</td>
+      <td><span class="pill c" data-i18n="pill.teamC">TEAM C</span></td>
+      <td data-i18n="team.c.size">3 (incl. Commander)</td>
+      <td data-i18n="team.c.role">Mobile — farthest vaults, flanking ambushes, reinforce where needed.</td>
     </tr>
   </tbody>
 </table>
 
 <!-- ============== PHASES ============== -->
-<h2>Phases</h2>
+<h2 data-i18n="h2.phases">Phases</h2>
 
 <div class="phase">
-  <h3><span class="pill" style="color:var(--accent);border-color:var(--accent);">PHASE 0</span> Occupy the nearest <strong>CENTRAL VAULT</strong></h3>
+  <h3><span class="pill" style="color:var(--accent);border-color:var(--accent);" data-i18n="phase0.label">PHASE 0</span> <span data-i18n="phase0.title">Occupy the nearest <strong>CENTRAL VAULT</strong></span></h3>
   <div class="grid-2">
     <div>
-      <p><strong>GOAL</strong> — get more fleets on the target central vault than any other guild.</p>
-      <p><strong>PLAN</strong></p>
+      <p data-i18n="phase0.goal"><strong>GOAL</strong> — get more fleets on the target central vault than any other guild.</p>
+      <p data-i18n="phase0.planLabel"><strong>PLAN</strong></p>
       <ol>
-        <li>One or more participants of <strong>TEAM C</strong> grab the <strong>LESSER VAULT</strong> nearest the target central vault.</li>
-        <li>Everyone else moves directly to the central vault.</li>
-        <li>The lone participant(s) rejoin the central vault as soon as the lesser one is secured.</li>
+        <li data-i18n="phase0.step1">One or more participants of <strong>TEAM C</strong> grab the <strong>LESSER VAULT</strong> nearest the target central vault.</li>
+        <li data-i18n="phase0.step2">Everyone else moves directly to the central vault.</li>
+        <li data-i18n="phase0.step3">The lone participant(s) rejoin the central vault as soon as the lesser one is secured.</li>
       </ol>
     </div>
     <figure>
-      <img src="images/05-phase-0.png" alt="Phase 0: arrows from our outpost — one direct to central vault, one via the nearest lesser vault" />
-      <figcaption>Phase 0 — opening moves</figcaption>
+      <img src="images/05-phase-0.png" data-i18n-alt="alt.phase0" alt="Phase 0: arrows from our outpost — one direct to central vault, one via the nearest lesser vault" />
+      <figcaption data-i18n="cap.phase0">Phase 0 — opening moves</figcaption>
     </figure>
   </div>
 </div>
 
 <div class="phase">
-  <h3><span class="pill" style="color:var(--accent);border-color:var(--accent);">PHASE 1</span> React to <strong>COMMANDER</strong> signals</h3>
-  <p><strong>GOAL</strong> — occupy the next nearest <strong>LESSER VAULTS</strong> and adapt to enemy behaviour.</p>
-  <p><strong>DEFAULT POSTURE</strong></p>
+  <h3><span class="pill" style="color:var(--accent);border-color:var(--accent);" data-i18n="phase1.label">PHASE 1</span> <span data-i18n="phase1.title">React to <strong>COMMANDER</strong> signals</span></h3>
+  <p data-i18n="phase1.goal"><strong>GOAL</strong> — occupy the next nearest <strong>LESSER VAULTS</strong> and adapt to enemy behaviour.</p>
+  <p data-i18n="phase1.postureLabel"><strong>DEFAULT POSTURE</strong></p>
   <ul>
-    <li><span class="pill a">TEAM A</span> holds the central vault.</li>
-    <li><span class="pill b">TEAM B</span> moves together to take nearby lesser vaults.</li>
-    <li><span class="pill c">TEAM C</span> flexes — occupy, ambush, or reinforce as commanders direct.</li>
+    <li data-i18n="phase1.b1"><span class="pill a">TEAM A</span> holds the central vault.</li>
+    <li data-i18n="phase1.b2"><span class="pill b">TEAM B</span> moves together to take nearby lesser vaults.</li>
+    <li data-i18n="phase1.b3"><span class="pill c">TEAM C</span> flexes — occupy, ambush, or reinforce as commanders direct.</li>
   </ul>
 </div>
 
 <div class="phase">
-  <h3><span class="pill" style="color:var(--accent);border-color:var(--accent);">PHASE 2</span> <strong>AWAKENING</strong></h3>
+  <h3><span class="pill" style="color:var(--accent);border-color:var(--accent);" data-i18n="phase2.label">PHASE 2</span> <span data-i18n="phase2.title"><strong>AWAKENING</strong></span></h3>
   <ul>
-    <li>From <strong>10 MINUTES IN</strong>, 2 <strong>LESSER VAULTS</strong> and 1 <strong>CENTRAL VAULT</strong> periodically enter an <strong>AWAKENING STATE</strong>.</li>
-    <li>When the countdown ends, whoever holds the vault receives a <strong>LARGE POINT BURST</strong> — game-changing.</li>
-    <li><strong>PRIORITY</strong>: hold the majority of awakening vaults and protect them above non-awakening ones.</li>
-    <li><strong>REPAIR MODULES</strong> spawn around awakening vaults — collect them to repair fleets.</li>
+    <li data-i18n="phase2.b1">From <strong>10 MINUTES IN</strong>, 2 <strong>LESSER VAULTS</strong> and 1 <strong>CENTRAL VAULT</strong> periodically enter an <strong>AWAKENING STATE</strong>.</li>
+    <li data-i18n="phase2.b2">When the countdown ends, whoever holds the vault receives a <strong>LARGE POINT BURST</strong> — game-changing.</li>
+    <li data-i18n="phase2.b3"><strong>PRIORITY</strong>: hold the majority of awakening vaults and protect them above non-awakening ones.</li>
+    <li data-i18n="phase2.b4"><strong>REPAIR MODULES</strong> spawn around awakening vaults — collect them to repair fleets.</li>
   </ul>
 </div>
 
 </main>
+
+<script>
+  const I18N = {
+    en: {
+      'doc.title': 'Shadowfront',
+      'header.sub': 'Battle Briefing',
+
+      'h2.howItWorks': 'How it works',
+      'hiw.b1': '4 <strong>GUILDS</strong> compete to control <strong>VAULTS</strong>, which give points per second once occupied.',
+      'hiw.b2': 'Each guild fields <strong>20 PARTICIPANTS</strong> + <strong>10 SUBSTITUTES</strong>. Substitutes can only join <em>after</em> the event starts, once a main participant drops.',
+      'hiw.b3': 'All 30 must be ready <strong>30 MINUTES</strong> before the event.',
+      'hiw.b4': '10 <strong>VAULTS</strong> on the map: <strong>2 CENTRAL VAULTS</strong> (high points) and <strong>8 LESSER VAULTS</strong> (low points).',
+      'hiw.b5': '<strong>OCCUPATION</strong>: the guild with more <strong>FLEETS</strong> on a vault has a faster <strong>OCCUPATION RATE</strong> and takes it. An occupied vault has <strong>HITPOINTS</strong> — drop them to 0 to make it untaken again.',
+      'hiw.b6': '<strong>PVP</strong> is on. <strong>FLEETS</strong> can\'t be repaired. Destroyed fleets respawn at our <strong>OUTPOST</strong> with a temporary speed bonus.',
+      'alt.initialMap': 'Initial map: arena with 4 outposts, 2 central vaults, 8 lesser vaults',
+      'cap.initialMap': 'Initial map',
+
+      'h3.outposts': 'Outposts',
+      'chip.ourOutpost': '<strong>OUR OUTPOST</strong>',
+      'chip.enemyGuild': 'Enemy guild',
+
+      'h3.signals': 'Signals — issued by <strong>COMMANDERS</strong>',
+      'th.signal': 'Signal',
+      'th.meaning': 'Meaning',
+      'sig.rally': 'RALLY',
+      'sig.rally.meaning': 'Move to an untaken vault and occupy it.',
+      'sig.attack': 'ATTACK',
+      'sig.attack.meaning': 'Move to an enemy vault and drop its hitpoints to 0.',
+      'sig.defend': 'DEFEND',
+      'sig.defend.meaning': 'Protect our vault from attackers.',
+
+      'h2.strategy': 'Strategy',
+      'callout.strategy': 'The event rewards <strong>PRESSURE</strong> and <strong>COORDINATION</strong>, not raw strength. The strongest guild loses if it spreads thin.',
+      'strat.b1': '<strong>STAY NEAR OUR OUTPOST</strong> — vaults close to base let destroyed fleets respawn and return fast.',
+      'strat.b2': '<strong>MINIMISE TRAVEL</strong> — prefer nearby vaults or weak enemy bases over distant ones.',
+      'strat.b3': '<strong>DON\'T OVEREXTEND</strong> — never occupy too many vaults at once and never let participants act alone.',
+      'strat.b4': '<strong>LET ENEMIES FIGHT</strong> — if two other guilds engage each other, stay out and clean up the leftovers.',
+      'strat.b5': '<strong>VAULT DISCIPLINE</strong> (applies to <strong>RALLY</strong> and <strong>DEFEND</strong>):<ul><li>Stay inside the vault circle.</li><li>Don\'t chase enemies out — wait for them to come in, then attack or push them away.</li></ul>',
+      'alt.defendEx': 'Defend example: Commander B signals to defend a Lesser Vault, Team B intercepts',
+      'cap.defendEx': 'Defend example — Commander B signals, Team B intercepts',
+      'alt.attackEx': 'Attack example: Commander C signals to attack a Lesser Vault, Team C strikes',
+      'cap.attackEx': 'Attack example — Commander C signals, Team C strikes',
+
+      'h2.teams': 'Teams',
+      'teams.intro': 'Each team reacts <strong>only</strong> to its own <strong>COMMANDER</strong>\'s signals. One chat group per team.',
+      'th.team': 'Team',
+      'th.size': 'Size',
+      'th.role': 'Role',
+      'pill.teamA': 'TEAM A',
+      'pill.teamB': 'TEAM B',
+      'pill.teamC': 'TEAM C',
+      'team.a.size': '12 (incl. Commander)',
+      'team.b.size': '5 (incl. Commander)',
+      'team.c.size': '3 (incl. Commander)',
+      'team.a.role': 'Core — rally / attack / focused on defending <strong>CENTRAL VAULTS</strong>.',
+      'team.b.role': 'Supports <strong>TEAM A</strong> when needed; otherwise takes nearby <strong>LESSER VAULTS</strong>.',
+      'team.c.role': 'Mobile — farthest vaults, flanking ambushes, reinforce where needed.',
+
+      'h2.phases': 'Phases',
+      'phase0.label': 'PHASE 0',
+      'phase0.title': 'Occupy the nearest <strong>CENTRAL VAULT</strong>',
+      'phase0.goal': '<strong>GOAL</strong> — get more fleets on the target central vault than any other guild.',
+      'phase0.planLabel': '<strong>PLAN</strong>',
+      'phase0.step1': 'One or more participants of <strong>TEAM C</strong> grab the <strong>LESSER VAULT</strong> nearest the target central vault.',
+      'phase0.step2': 'Everyone else moves directly to the central vault.',
+      'phase0.step3': 'The lone participant(s) rejoin the central vault as soon as the lesser one is secured.',
+      'alt.phase0': 'Phase 0: arrows from our outpost — one direct to central vault, one via the nearest lesser vault',
+      'cap.phase0': 'Phase 0 — opening moves',
+
+      'phase1.label': 'PHASE 1',
+      'phase1.title': 'React to <strong>COMMANDER</strong> signals',
+      'phase1.goal': '<strong>GOAL</strong> — occupy the next nearest <strong>LESSER VAULTS</strong> and adapt to enemy behaviour.',
+      'phase1.postureLabel': '<strong>DEFAULT POSTURE</strong>',
+      'phase1.b1': '<span class="pill a">TEAM A</span> holds the central vault.',
+      'phase1.b2': '<span class="pill b">TEAM B</span> moves together to take nearby lesser vaults.',
+      'phase1.b3': '<span class="pill c">TEAM C</span> flexes — occupy, ambush, or reinforce as commanders direct.',
+
+      'phase2.label': 'PHASE 2',
+      'phase2.title': '<strong>AWAKENING</strong>',
+      'phase2.b1': 'From <strong>10 MINUTES IN</strong>, 2 <strong>LESSER VAULTS</strong> and 1 <strong>CENTRAL VAULT</strong> periodically enter an <strong>AWAKENING STATE</strong>.',
+      'phase2.b2': 'When the countdown ends, whoever holds the vault receives a <strong>LARGE POINT BURST</strong> — game-changing.',
+      'phase2.b3': '<strong>PRIORITY</strong>: hold the majority of awakening vaults and protect them above non-awakening ones.',
+      'phase2.b4': '<strong>REPAIR MODULES</strong> spawn around awakening vaults — collect them to repair fleets.'
+    },
+    pt: {
+      'doc.title': 'Shadowfront',
+      'header.sub': 'Briefing de Batalha',
+
+      'h2.howItWorks': 'Como funciona',
+      'hiw.b1': '4 <strong>GUILDAS</strong> competem pelo controle de <strong>COFRES</strong>, que dão pontos por segundo quando ocupados.',
+      'hiw.b2': 'Cada guilda traz <strong>20 PARTICIPANTES</strong> + <strong>10 SUPLENTES</strong>. Suplentes só podem entrar <em>depois</em> que o evento começa, quando um participante principal cai.',
+      'hiw.b3': 'Todos os 30 devem estar prontos <strong>30 MINUTOS</strong> antes do evento.',
+      'hiw.b4': '10 <strong>COFRES</strong> no mapa: <strong>2 COFRES CENTRAIS</strong> (muitos pontos) e <strong>8 COFRES MENORES</strong> (poucos pontos).',
+      'hiw.b5': '<strong>OCUPAÇÃO</strong>: a guilda com mais <strong>FROTAS</strong> num cofre tem uma <strong>TAXA DE OCUPAÇÃO</strong> maior e o toma. Um cofre ocupado tem <strong>PONTOS DE VIDA</strong> — zere-os para que ele volte a ficar livre.',
+      'hiw.b6': 'O <strong>PVP</strong> está ativo. <strong>FROTAS</strong> não podem ser reparadas. Frotas destruídas reaparecem no nosso <strong>POSTO AVANÇADO</strong> com um bônus temporário de velocidade.',
+      'alt.initialMap': 'Mapa inicial: arena com 4 postos avançados, 2 cofres centrais, 8 cofres menores',
+      'cap.initialMap': 'Mapa inicial',
+
+      'h3.outposts': 'Postos avançados',
+      'chip.ourOutpost': '<strong>NOSSO POSTO AVANÇADO</strong>',
+      'chip.enemyGuild': 'Guilda inimiga',
+
+      'h3.signals': 'Sinais — emitidos pelos <strong>COMANDANTES</strong>',
+      'th.signal': 'Sinal',
+      'th.meaning': 'Significado',
+      'sig.rally': 'AVANÇAR',
+      'sig.rally.meaning': 'Vá a um cofre livre e o ocupe.',
+      'sig.attack': 'ATACAR',
+      'sig.attack.meaning': 'Vá a um cofre inimigo e zere seus pontos de vida.',
+      'sig.defend': 'DEFENDER',
+      'sig.defend.meaning': 'Proteja o nosso cofre dos atacantes.',
+
+      'h2.strategy': 'Estratégia',
+      'callout.strategy': 'O evento recompensa <strong>PRESSÃO</strong> e <strong>COORDENAÇÃO</strong>, não força bruta. A guilda mais forte perde se se espalhar demais.',
+      'strat.b1': '<strong>FIQUE PERTO DO NOSSO POSTO AVANÇADO</strong> — cofres próximos da base deixam frotas destruídas reaparecerem e voltarem rápido.',
+      'strat.b2': '<strong>MINIMIZE DESLOCAMENTOS</strong> — prefira cofres próximos ou bases inimigas fracas em vez de cofres distantes.',
+      'strat.b3': '<strong>NÃO SE ESTIQUE DEMAIS</strong> — nunca ocupe muitos cofres ao mesmo tempo e nunca deixe participantes agirem sozinhos.',
+      'strat.b4': '<strong>DEIXE OS INIMIGOS BRIGAREM</strong> — se duas outras guildas se enfrentarem, fique de fora e limpe os restos.',
+      'strat.b5': '<strong>DISCIPLINA DE COFRE</strong> (vale para <strong>AVANÇAR</strong> e <strong>DEFENDER</strong>):<ul><li>Fique dentro do círculo do cofre.</li><li>Não persiga os inimigos para fora — espere eles entrarem, então ataque ou os afaste.</li></ul>',
+      'alt.defendEx': 'Exemplo de defesa: Comandante B sinaliza para defender um Cofre Menor, Time B intercepta',
+      'cap.defendEx': 'Exemplo de defesa — Comandante B sinaliza, Time B intercepta',
+      'alt.attackEx': 'Exemplo de ataque: Comandante C sinaliza para atacar um Cofre Menor, Time C ataca',
+      'cap.attackEx': 'Exemplo de ataque — Comandante C sinaliza, Time C ataca',
+
+      'h2.teams': 'Times',
+      'teams.intro': 'Cada time reage <strong>apenas</strong> aos sinais do seu próprio <strong>COMANDANTE</strong>. Um grupo de chat por time.',
+      'th.team': 'Time',
+      'th.size': 'Tamanho',
+      'th.role': 'Função',
+      'pill.teamA': 'TIME A',
+      'pill.teamB': 'TIME B',
+      'pill.teamC': 'TIME C',
+      'team.a.size': '12 (incl. Comandante)',
+      'team.b.size': '5 (incl. Comandante)',
+      'team.c.size': '3 (incl. Comandante)',
+      'team.a.role': 'Núcleo — avança / ataca / focado em defender os <strong>COFRES CENTRAIS</strong>.',
+      'team.b.role': 'Apoia o <strong>TIME A</strong> quando preciso; caso contrário, toma <strong>COFRES MENORES</strong> próximos.',
+      'team.c.role': 'Móvel — cofres mais distantes, emboscadas pelo flanco, reforça onde for preciso.',
+
+      'h2.phases': 'Fases',
+      'phase0.label': 'FASE 0',
+      'phase0.title': 'Ocupar o <strong>COFRE CENTRAL</strong> mais próximo',
+      'phase0.goal': '<strong>OBJETIVO</strong> — colocar mais frotas no cofre central alvo do que qualquer outra guilda.',
+      'phase0.planLabel': '<strong>PLANO</strong>',
+      'phase0.step1': 'Um ou mais participantes do <strong>TIME C</strong> tomam o <strong>COFRE MENOR</strong> mais próximo do cofre central alvo.',
+      'phase0.step2': 'Todos os outros vão direto para o cofre central.',
+      'phase0.step3': 'O(s) participante(s) isolado(s) voltam para o cofre central assim que o menor estiver garantido.',
+      'alt.phase0': 'Fase 0: setas saindo do nosso posto avançado — uma direta para o cofre central, outra pelo cofre menor mais próximo',
+      'cap.phase0': 'Fase 0 — movimentos de abertura',
+
+      'phase1.label': 'FASE 1',
+      'phase1.title': 'Reaja aos sinais dos <strong>COMANDANTES</strong>',
+      'phase1.goal': '<strong>OBJETIVO</strong> — ocupar os próximos <strong>COFRES MENORES</strong> mais próximos e se adaptar ao comportamento inimigo.',
+      'phase1.postureLabel': '<strong>POSTURA PADRÃO</strong>',
+      'phase1.b1': '<span class="pill a">TIME A</span> segura o cofre central.',
+      'phase1.b2': '<span class="pill b">TIME B</span> se move junto para tomar cofres menores próximos.',
+      'phase1.b3': '<span class="pill c">TIME C</span> se adapta — ocupa, embosca ou reforça conforme os comandantes orientarem.',
+
+      'phase2.label': 'FASE 2',
+      'phase2.title': '<strong>DESPERTAR</strong>',
+      'phase2.b1': 'A partir de <strong>10 MINUTOS DE EVENTO</strong>, 2 <strong>COFRES MENORES</strong> e 1 <strong>COFRE CENTRAL</strong> entram periodicamente em um <strong>ESTADO DE DESPERTAR</strong>.',
+      'phase2.b2': 'Quando a contagem termina, quem estiver com o cofre recebe uma <strong>GRANDE EXPLOSÃO DE PONTOS</strong> — decisiva.',
+      'phase2.b3': '<strong>PRIORIDADE</strong>: segure a maioria dos cofres em despertar e proteja-os acima dos que não estão.',
+      'phase2.b4': '<strong>MÓDULOS DE REPARO</strong> aparecem em volta dos cofres em despertar — colete-os para reparar frotas.'
+    }
+  };
+
+  const STORAGE_KEY = 'shadowfront-lang';
+  const HTML_LANG = { en: 'en-GB', pt: 'pt-BR' };
+
+  function applyLang(lang) {
+    if (!I18N[lang]) lang = 'en';
+    const dict = I18N[lang];
+    document.documentElement.lang = HTML_LANG[lang];
+    document.title = dict['doc.title'];
+    document.querySelectorAll('[data-i18n]').forEach(el => {
+      const v = dict[el.dataset.i18n];
+      if (v !== undefined) el.innerHTML = v;
+    });
+    document.querySelectorAll('[data-i18n-alt]').forEach(el => {
+      const v = dict[el.dataset.i18nAlt];
+      if (v !== undefined) el.alt = v;
+    });
+    document.querySelectorAll('.lang-btn').forEach(b => {
+      b.classList.toggle('active', b.dataset.lang === lang);
+      b.setAttribute('aria-pressed', b.dataset.lang === lang ? 'true' : 'false');
+    });
+    try { localStorage.setItem(STORAGE_KEY, lang); } catch (_) {}
+  }
+
+  function detectInitialLang() {
+    try {
+      const stored = localStorage.getItem(STORAGE_KEY);
+      if (stored && I18N[stored]) return stored;
+    } catch (_) {}
+    const nav = (navigator.language || 'en').toLowerCase();
+    return nav.startsWith('pt') ? 'pt' : 'en';
+  }
+
+  document.querySelectorAll('.lang-btn').forEach(b => {
+    b.addEventListener('click', () => applyLang(b.dataset.lang));
+  });
+  applyLang(detectInitialLang());
+</script>
 </body>
 </html>
