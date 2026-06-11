@@ -23,6 +23,7 @@
     --g-yellow: #f4b740;
     --g-purple: #b052d9;
     --g-orange: #ff7a2b;
+    --commander: #ff9b3d;
   }
   * { box-sizing: border-box; }
   html, body {
@@ -32,7 +33,7 @@
     font: 14px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, system-ui, sans-serif;
   }
   main {
-    max-width: 1080px;
+    max-width: 1280px;
     margin: 0 auto;
     padding: 32px 24px 64px;
   }
@@ -42,7 +43,7 @@
     justify-content: space-between;
     border-bottom: 1px solid var(--border);
     padding-bottom: 12px;
-    margin-bottom: 24px;
+    margin-bottom: 16px;
     gap: 16px;
     flex-wrap: wrap;
   }
@@ -88,6 +89,37 @@
     background: var(--accent);
     color: var(--bg);
   }
+  .tabs {
+    display: flex;
+    gap: 4px;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 24px;
+    flex-wrap: wrap;
+  }
+  .tab-btn {
+    background: transparent;
+    color: var(--muted);
+    border: 1px solid transparent;
+    border-bottom: none;
+    border-radius: 8px 8px 0 0;
+    padding: 10px 18px;
+    font: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    cursor: pointer;
+    margin-bottom: -1px;
+  }
+  .tab-btn:hover { color: var(--text); }
+  .tab-btn.active {
+    color: var(--accent);
+    border-color: var(--border);
+    background: var(--panel);
+    border-bottom: 1px solid var(--bg);
+  }
+  .tab-panel { display: none; }
+  .tab-panel.active { display: block; }
   h2 {
     font-size: 18px;
     text-transform: uppercase;
@@ -162,6 +194,21 @@
     text-transform: uppercase;
     letter-spacing: 1.5px;
     color: var(--muted);
+  }
+  td.power { font-variant-numeric: tabular-nums; color: var(--muted); }
+  tr.commander td { background: rgba(255, 155, 61, 0.08); }
+  tr.commander td:first-child { font-weight: 700; color: #fff; }
+  .cmd-tag {
+    display: inline-block;
+    margin-left: 8px;
+    padding: 1px 7px;
+    border-radius: 999px;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    background: var(--commander);
+    color: #1a1207;
   }
   .legend {
     display: grid;
@@ -250,6 +297,66 @@
   @media (max-width: 600px) {
     .col-img-text { grid-template-columns: 1fr; }
   }
+  .schedule {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 12px;
+    margin: 12px 0;
+  }
+  .sched-card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px 14px;
+  }
+  .sched-card .label {
+    color: var(--muted);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    margin-bottom: 4px;
+  }
+  .sched-card .value {
+    font-size: 18px;
+    font-weight: 700;
+    color: #fff;
+    font-variant-numeric: tabular-nums;
+  }
+  .team-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 16px 0 6px;
+  }
+  .team-header h3 { margin: 0; }
+  .team-header .count {
+    color: var(--muted);
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+  .teams-row {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+    align-items: start;
+    margin-top: 12px;
+  }
+  .team-col { min-width: 0; }
+  .team-col .team-header { margin-top: 0; }
+  .team-desc {
+    color: var(--muted);
+    font-size: 13px;
+    margin: 0 0 8px;
+  }
+  .squad-intro {
+    color: var(--muted);
+    font-size: 13px;
+    margin: 8px 0 4px;
+  }
+  @media (max-width: 900px) {
+    .teams-row { grid-template-columns: 1fr; }
+  }
 </style>
 </head>
 <body>
@@ -266,7 +373,15 @@
   </div>
 </header>
 
-<!-- ============== HOW IT WORKS ============== -->
+<nav class="tabs" role="tablist">
+  <button class="tab-btn active" type="button" data-tab="overview" data-i18n="tab.overview">Overview</button>
+  <button class="tab-btn" type="button" data-tab="squad-a" data-i18n="tab.squadA">Squad One</button>
+  <button class="tab-btn" type="button" data-tab="squad-b" data-i18n="tab.squadB">Squad Two</button>
+</nav>
+
+<!-- ============== OVERVIEW TAB ============== -->
+<section class="tab-panel active" id="tab-overview" role="tabpanel">
+
 <h2 data-i18n="h2.howItWorks">How it works</h2>
 
 <div class="grid-2">
@@ -275,6 +390,7 @@
       <li data-i18n="hiw.b1">4 <strong>GUILDS</strong> compete to control <strong>VAULTS</strong>, which give points per second once occupied.</li>
       <li data-i18n="hiw.b2">Each guild fields <strong>20 PARTICIPANTS</strong> + <strong>10 SUBSTITUTES</strong>. Substitutes can only join <em>after</em> the event starts, once a main participant drops.</li>
       <li data-i18n="hiw.b3">All 30 must be ready <strong>30 MINUTES</strong> before the event.</li>
+      <li data-i18n="hiw.b7">Our guild runs <strong>2 SQUADS</strong> across <strong>2 INSTANCES</strong> of the event — see the <strong>SQUAD ONE</strong> and <strong>SQUAD TWO</strong> tabs for rosters and timings.</li>
       <li data-i18n="hiw.b4">10 <strong>VAULTS</strong> on the map: <strong>2 CENTRAL VAULTS</strong> (high points) and <strong>8 LESSER VAULTS</strong> (low points).</li>
       <li data-i18n="hiw.b5"><strong>OCCUPATION</strong>: the guild with more <strong>FLEETS</strong> on a vault has a faster <strong>OCCUPATION RATE</strong> and takes it. An occupied vault has <strong>HITPOINTS</strong> — drop them to 0 to make it untaken again.</li>
       <li data-i18n="hiw.b6"><strong>PVP</strong> is on. <strong>FLEETS</strong> can't be repaired. Destroyed fleets respawn at our <strong>OUTPOST</strong> with a temporary speed bonus.</li>
@@ -315,7 +431,6 @@
   </tbody>
 </table>
 
-<!-- ============== STRATEGY ============== -->
 <h2 data-i18n="h2.strategy">Strategy</h2>
 
 <div class="callout" data-i18n="callout.strategy">The event rewards <strong>PRESSURE</strong> and <strong>COORDINATION</strong>, not raw strength. The strongest guild loses if it spreads thin.</div>
@@ -335,19 +450,18 @@
 
 <div class="grid-2">
   <figure>
-    <img src="images/06-example-defend.png" data-i18n-alt="alt.defendEx" alt="Defend example: Commander B signals to defend a Lesser Vault, Team B intercepts" />
-    <figcaption data-i18n="cap.defendEx">Defend example — Commander B signals, Team B intercepts</figcaption>
+    <img src="images/06-example-defend.png" data-i18n-alt="alt.defendEx" alt="Defend example: Commander Beta signals to defend a Lesser Vault, Beta intercepts" />
+    <figcaption data-i18n="cap.defendEx">Defend example — Commander Beta signals, Beta intercepts</figcaption>
   </figure>
   <figure>
-    <img src="images/07-example-attack.png" data-i18n-alt="alt.attackEx" alt="Attack example: Commander C signals to attack a Lesser Vault, Team C strikes" />
-    <figcaption data-i18n="cap.attackEx">Attack example — Commander C signals, Team C strikes</figcaption>
+    <img src="images/07-example-attack.png" data-i18n-alt="alt.attackEx" alt="Attack example: Commander Delta signals to attack a Lesser Vault, Delta strikes" />
+    <figcaption data-i18n="cap.attackEx">Attack example — Commander Delta signals, Delta strikes</figcaption>
   </figure>
 </div>
 
-<!-- ============== TEAMS ============== -->
 <h2 data-i18n="h2.teams">Teams</h2>
 
-<p data-i18n="teams.intro">Each team reacts <strong>only</strong> to its own <strong>COMMANDER</strong>'s signals. One chat group per team.</p>
+<p data-i18n="teams.intro">Each team reacts <strong>only</strong> to its own <strong>COMMANDER</strong>'s signals. One chat group per team — <strong>6 GROUPS</strong> in total (3 per squad).</p>
 
 <table>
   <thead>
@@ -355,24 +469,23 @@
   </thead>
   <tbody>
     <tr>
-      <td><span class="pill a" data-i18n="pill.teamA">TEAM A</span></td>
+      <td><span class="pill a" data-i18n="pill.teamA">ALPHA</span></td>
       <td data-i18n="team.a.size">12 (incl. Commander)</td>
       <td data-i18n="team.a.role">Core — rally / attack / focused on defending <strong>CENTRAL VAULTS</strong>.</td>
     </tr>
     <tr>
-      <td><span class="pill b" data-i18n="pill.teamB">TEAM B</span></td>
+      <td><span class="pill b" data-i18n="pill.teamB">BETA</span></td>
       <td data-i18n="team.b.size">5 (incl. Commander)</td>
-      <td data-i18n="team.b.role">Supports <strong>TEAM A</strong> when needed; otherwise takes nearby <strong>LESSER VAULTS</strong>.</td>
+      <td data-i18n="team.b.role">Supports <strong>ALPHA</strong> when needed; otherwise takes nearby <strong>LESSER VAULTS</strong>.</td>
     </tr>
     <tr>
-      <td><span class="pill c" data-i18n="pill.teamC">TEAM C</span></td>
+      <td><span class="pill c" data-i18n="pill.teamC">DELTA</span></td>
       <td data-i18n="team.c.size">3 (incl. Commander)</td>
       <td data-i18n="team.c.role">Mobile — farthest vaults, flanking ambushes, reinforce where needed.</td>
     </tr>
   </tbody>
 </table>
 
-<!-- ============== PHASES ============== -->
 <h2 data-i18n="h2.phases">Phases</h2>
 
 <div class="phase">
@@ -382,7 +495,7 @@
       <p data-i18n="phase0.goal"><strong>GOAL</strong> — get more fleets on the target central vault than any other guild.</p>
       <p data-i18n="phase0.planLabel"><strong>PLAN</strong></p>
       <ol>
-        <li data-i18n="phase0.step1">One or more participants of <strong>TEAM C</strong> grab the <strong>LESSER VAULT</strong> nearest the target central vault.</li>
+        <li data-i18n="phase0.step1">One or more participants of <strong>DELTA</strong> grab the <strong>LESSER VAULT</strong> nearest the target central vault.</li>
         <li data-i18n="phase0.step2">Everyone else moves directly to the central vault.</li>
         <li data-i18n="phase0.step3">The lone participant(s) rejoin the central vault as soon as the lesser one is secured.</li>
       </ol>
@@ -399,9 +512,9 @@
   <p data-i18n="phase1.goal"><strong>GOAL</strong> — occupy the next nearest <strong>LESSER VAULTS</strong> and adapt to enemy behaviour.</p>
   <p data-i18n="phase1.postureLabel"><strong>DEFAULT POSTURE</strong></p>
   <ul>
-    <li data-i18n="phase1.b1"><span class="pill a">TEAM A</span> holds the central vault.</li>
-    <li data-i18n="phase1.b2"><span class="pill b">TEAM B</span> moves together to take nearby lesser vaults.</li>
-    <li data-i18n="phase1.b3"><span class="pill c">TEAM C</span> flexes — occupy, ambush, or reinforce as commanders direct.</li>
+    <li data-i18n="phase1.b1"><span class="pill a">ALPHA</span> holds the central vault.</li>
+    <li data-i18n="phase1.b2"><span class="pill b">BETA</span> moves together to take nearby lesser vaults.</li>
+    <li data-i18n="phase1.b3"><span class="pill c">DELTA</span> flexes — occupy, ambush, or reinforce as commanders direct.</li>
   </ul>
 </div>
 
@@ -415,6 +528,208 @@
   </ul>
 </div>
 
+</section>
+
+<!-- ============== SQUAD A TAB ============== -->
+<section class="tab-panel" id="tab-squad-a" role="tabpanel">
+
+<h2 data-i18n="squadA.title">Squad One</h2>
+
+<div class="schedule">
+  <div class="sched-card">
+    <div class="label" data-i18n="sched.event">Event window (UTC)</div>
+    <div class="value">09:00 – 09:30</div>
+  </div>
+  <div class="sched-card">
+    <div class="label" data-i18n="sched.ready">Be ready by (UTC)</div>
+    <div class="value">08:30</div>
+  </div>
+</div>
+
+<h3 data-i18n="squad.main">Main participants</h3>
+<p class="squad-intro" data-i18n="squad.intro">Each team reacts <strong>only</strong> to its own <strong>COMMANDER</strong>'s signals. One chat group per team — <strong>3 GROUPS</strong> for this squad. Commanders are highlighted in the first row of each table.</p>
+
+<div class="teams-row">
+  <div class="team-col">
+    <div class="team-header">
+      <span class="pill a">ALPHA</span>
+      <span class="count" data-i18n="count.alpha">12 members</span>
+    </div>
+    <p class="team-desc" data-i18n="desc.alpha">Core — holds the <strong>CENTRAL VAULT</strong> and absorbs pressure.</p>
+    <table>
+      <thead><tr><th data-i18n="th.name">Name</th><th data-i18n="th.power">Power</th></tr></thead>
+      <tbody>
+        <tr class="commander"><td>rattlesnake<span class="cmd-tag" data-i18n="tag.cmd">Commander</span></td><td class="power">9,196,676</td></tr>
+        <tr><td>Flink</td><td class="power">10,309,195</td></tr>
+        <tr><td>Mystery</td><td class="power">9,047,069</td></tr>
+        <tr><td>VoodooIT</td><td class="power">8,967,837</td></tr>
+        <tr><td>AdekLuna</td><td class="power">8,124,928</td></tr>
+        <tr><td>JackBeak</td><td class="power">8,099,017</td></tr>
+        <tr><td>FlyingDutchmen</td><td class="power">7,767,547</td></tr>
+        <tr><td>ShinAsuka</td><td class="power">7,396,503</td></tr>
+        <tr><td>krrish</td><td class="power">6,680,908</td></tr>
+        <tr><td>DEATHSTALKER</td><td class="power">6,641,524</td></tr>
+        <tr><td>parad0xxxxx</td><td class="power">6,372,098</td></tr>
+        <tr><td>Charles</td><td class="power">5,667,700</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="team-col">
+    <div class="team-header">
+      <span class="pill b">BETA</span>
+      <span class="count" data-i18n="count.beta">5 members</span>
+    </div>
+    <p class="team-desc" data-i18n="desc.beta">Supports <strong>ALPHA</strong> when needed; otherwise takes nearby <strong>LESSER VAULTS</strong>.</p>
+    <table>
+      <thead><tr><th data-i18n="th.name">Name</th><th data-i18n="th.power">Power</th></tr></thead>
+      <tbody>
+        <tr class="commander"><td>Pacifier94<span class="cmd-tag" data-i18n="tag.cmd">Commander</span></td><td class="power">10,692,748</td></tr>
+        <tr><td>Vador</td><td class="power">9,773,783</td></tr>
+        <tr><td>racoonz</td><td class="power">9,001,674</td></tr>
+        <tr><td>Theoria</td><td class="power">8,758,268</td></tr>
+        <tr><td>豆奶茶</td><td class="power">8,108,452</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="team-col">
+    <div class="team-header">
+      <span class="pill c">DELTA</span>
+      <span class="count" data-i18n="count.delta">3 members</span>
+    </div>
+    <p class="team-desc" data-i18n="desc.delta">Mobile — farthest vaults, flanking ambushes, reinforce where needed.</p>
+    <table>
+      <thead><tr><th data-i18n="th.name">Name</th><th data-i18n="th.power">Power</th></tr></thead>
+      <tbody>
+        <tr class="commander"><td>Biancchi<span class="cmd-tag" data-i18n="tag.cmd">Commander</span></td><td class="power">10,430,715</td></tr>
+        <tr><td>Initriz</td><td class="power">11,914,970</td></tr>
+        <tr><td>꼼아항아리</td><td class="power">10,343,362</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<h3 data-i18n="squad.subs">Substitutes</h3>
+<p data-i18n="squad.subsNote">Join only <em>after</em> the event starts, once a main participant drops.</p>
+<table>
+  <thead><tr><th data-i18n="th.name">Name</th><th data-i18n="th.power">Power</th></tr></thead>
+  <tbody>
+    <tr><td>DevilWoman</td><td class="power">10,074,973</td></tr>
+    <tr><td>ELEGANT</td><td class="power">9,296,031</td></tr>
+    <tr><td>Chewe</td><td class="power">9,120,693</td></tr>
+    <tr><td>Wenzeslaus</td><td class="power">8,839,443</td></tr>
+    <tr><td>Saonix</td><td class="power">6,948,386</td></tr>
+    <tr><td>Momo</td><td class="power">6,563,212</td></tr>
+    <tr><td>Yoyo2k</td><td class="power">6,378,536</td></tr>
+    <tr><td>Mojo</td><td class="power">6,349,773</td></tr>
+    <tr><td>Elysyx</td><td class="power">6,267,364</td></tr>
+    <tr><td>MexMagician</td><td class="power">5,648,363</td></tr>
+  </tbody>
+</table>
+
+</section>
+
+<!-- ============== SQUAD B TAB ============== -->
+<section class="tab-panel" id="tab-squad-b" role="tabpanel">
+
+<h2 data-i18n="squadB.title">Squad Two</h2>
+
+<div class="schedule">
+  <div class="sched-card">
+    <div class="label" data-i18n="sched.event">Event window (UTC)</div>
+    <div class="value">15:00 – 15:30</div>
+  </div>
+  <div class="sched-card">
+    <div class="label" data-i18n="sched.ready">Be ready by (UTC)</div>
+    <div class="value">14:30</div>
+  </div>
+</div>
+
+<h3 data-i18n="squad.main">Main participants</h3>
+<p class="squad-intro" data-i18n="squad.intro">Each team reacts <strong>only</strong> to its own <strong>COMMANDER</strong>'s signals. One chat group per team — <strong>3 GROUPS</strong> for this squad. Commanders are highlighted in the first row of each table.</p>
+
+<div class="teams-row">
+  <div class="team-col">
+    <div class="team-header">
+      <span class="pill a">ALPHA</span>
+      <span class="count" data-i18n="count.alpha">12 members</span>
+    </div>
+    <p class="team-desc" data-i18n="desc.alpha">Core — holds the <strong>CENTRAL VAULT</strong> and absorbs pressure.</p>
+    <table>
+      <thead><tr><th data-i18n="th.name">Name</th><th data-i18n="th.power">Power</th></tr></thead>
+      <tbody>
+        <tr class="commander"><td>Hercules<span class="cmd-tag" data-i18n="tag.cmd">Commander</span></td><td class="power">7,529,134</td></tr>
+        <tr><td>Botham</td><td class="power">7,605,019</td></tr>
+        <tr><td>FreeBird</td><td class="power">7,201,206</td></tr>
+        <tr><td>Gutche</td><td class="power">6,678,545</td></tr>
+        <tr><td>TraderThickums</td><td class="power">6,054,027</td></tr>
+        <tr><td>Shadow666</td><td class="power">5,761,689</td></tr>
+        <tr><td>LariQueen</td><td class="power">5,746,468</td></tr>
+        <tr><td>HorseTrader</td><td class="power">5,512,529</td></tr>
+        <tr><td>WingsofConquest</td><td class="power">5,013,904</td></tr>
+        <tr><td>MadPed1</td><td class="power">4,940,568</td></tr>
+        <tr><td>Fossix</td><td class="power">4,858,116</td></tr>
+        <tr><td>TheHaggisIsHere</td><td class="power">4,452,801</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="team-col">
+    <div class="team-header">
+      <span class="pill b">BETA</span>
+      <span class="count" data-i18n="count.beta">5 members</span>
+    </div>
+    <p class="team-desc" data-i18n="desc.beta">Supports <strong>ALPHA</strong> when needed; otherwise takes nearby <strong>LESSER VAULTS</strong>.</p>
+    <table>
+      <thead><tr><th data-i18n="th.name">Name</th><th data-i18n="th.power">Power</th></tr></thead>
+      <tbody>
+        <tr class="commander"><td>Farb<span class="cmd-tag" data-i18n="tag.cmd">Commander</span></td><td class="power">9,693,204</td></tr>
+        <tr><td>TheTerapıst</td><td class="power">7,454,730</td></tr>
+        <tr><td>AKIRAN</td><td class="power">6,813,303</td></tr>
+        <tr><td>ARC69za</td><td class="power">6,665,785</td></tr>
+        <tr><td>Aelysium</td><td class="power">5,938,733</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="team-col">
+    <div class="team-header">
+      <span class="pill c">DELTA</span>
+      <span class="count" data-i18n="count.delta">3 members</span>
+    </div>
+    <p class="team-desc" data-i18n="desc.delta">Mobile — farthest vaults, flanking ambushes, reinforce where needed.</p>
+    <table>
+      <thead><tr><th data-i18n="th.name">Name</th><th data-i18n="th.power">Power</th></tr></thead>
+      <tbody>
+        <tr class="commander"><td>Zandro<span class="cmd-tag" data-i18n="tag.cmd">Commander</span></td><td class="power">11,389,566</td></tr>
+        <tr><td>algo</td><td class="power">9,075,101</td></tr>
+        <tr><td>JustDylan</td><td class="power">8,429,543</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<h3 data-i18n="squad.subs">Substitutes</h3>
+<p data-i18n="squad.subsNote">Join only <em>after</em> the event starts, once a main participant drops.</p>
+<table>
+  <thead><tr><th data-i18n="th.name">Name</th><th data-i18n="th.power">Power</th></tr></thead>
+  <tbody>
+    <tr><td>Paese</td><td class="power">11,114,580</td></tr>
+    <tr><td>DawnThunder</td><td class="power">8,536,937</td></tr>
+    <tr><td>WiccanLord</td><td class="power">8,172,510</td></tr>
+    <tr><td>Adelaide</td><td class="power">7,251,984</td></tr>
+    <tr><td>CaptainMorgan</td><td class="power">6,915,329</td></tr>
+    <tr><td>StrangeQuark</td><td class="power">6,886,471</td></tr>
+    <tr><td>WesthamUnited</td><td class="power">6,596,740</td></tr>
+    <tr><td>LoekieTheLion</td><td class="power">6,416,796</td></tr>
+    <tr><td>V</td><td class="power">6,116,119</td></tr>
+    <tr><td>Sekhmet</td><td class="power">4,775,796</td></tr>
+  </tbody>
+</table>
+
+</section>
+
 </main>
 
 <script>
@@ -423,10 +738,15 @@
       'doc.title': 'Shadowfront',
       'header.sub': 'Battle Briefing',
 
+      'tab.overview': 'Overview',
+      'tab.squadA': 'Squad One',
+      'tab.squadB': 'Squad Two',
+
       'h2.howItWorks': 'How it works',
       'hiw.b1': '4 <strong>GUILDS</strong> compete to control <strong>VAULTS</strong>, which give points per second once occupied.',
       'hiw.b2': 'Each guild fields <strong>20 PARTICIPANTS</strong> + <strong>10 SUBSTITUTES</strong>. Substitutes can only join <em>after</em> the event starts, once a main participant drops.',
       'hiw.b3': 'All 30 must be ready <strong>30 MINUTES</strong> before the event.',
+      'hiw.b7': 'Our guild runs <strong>2 SQUADS</strong> across <strong>2 INSTANCES</strong> of the event — see the <strong>SQUAD ONE</strong> and <strong>SQUAD TWO</strong> tabs for rosters and timings.',
       'hiw.b4': '10 <strong>VAULTS</strong> on the map: <strong>2 CENTRAL VAULTS</strong> (high points) and <strong>8 LESSER VAULTS</strong> (low points).',
       'hiw.b5': '<strong>OCCUPATION</strong>: the guild with more <strong>FLEETS</strong> on a vault has a faster <strong>OCCUPATION RATE</strong> and takes it. An occupied vault has <strong>HITPOINTS</strong> — drop them to 0 to make it untaken again.',
       'hiw.b6': '<strong>PVP</strong> is on. <strong>FLEETS</strong> can\'t be repaired. Destroyed fleets respawn at our <strong>OUTPOST</strong> with a temporary speed bonus.',
@@ -454,24 +774,24 @@
       'strat.b3': '<strong>DON\'T OVEREXTEND</strong> — never occupy too many vaults at once and never let participants act alone.',
       'strat.b4': '<strong>LET ENEMIES FIGHT</strong> — if two other guilds engage each other, stay out and clean up the leftovers.',
       'strat.b5': '<strong>VAULT DISCIPLINE</strong> (applies to <strong>RALLY</strong> and <strong>DEFEND</strong>):<ul><li>Stay inside the vault circle.</li><li>Don\'t chase enemies out — wait for them to come in, then attack or push them away.</li></ul>',
-      'alt.defendEx': 'Defend example: Commander B signals to defend a Lesser Vault, Team B intercepts',
-      'cap.defendEx': 'Defend example — Commander B signals, Team B intercepts',
-      'alt.attackEx': 'Attack example: Commander C signals to attack a Lesser Vault, Team C strikes',
-      'cap.attackEx': 'Attack example — Commander C signals, Team C strikes',
+      'alt.defendEx': 'Defend example: Commander Beta signals to defend a Lesser Vault, Beta intercepts',
+      'cap.defendEx': 'Defend example — Commander Beta signals, Beta intercepts',
+      'alt.attackEx': 'Attack example: Commander Delta signals to attack a Lesser Vault, Delta strikes',
+      'cap.attackEx': 'Attack example — Commander Delta signals, Delta strikes',
 
       'h2.teams': 'Teams',
-      'teams.intro': 'Each team reacts <strong>only</strong> to its own <strong>COMMANDER</strong>\'s signals. One chat group per team.',
+      'teams.intro': 'Each team reacts <strong>only</strong> to its own <strong>COMMANDER</strong>\'s signals. One chat group per team — <strong>6 GROUPS</strong> in total (3 per squad).',
       'th.team': 'Team',
       'th.size': 'Size',
       'th.role': 'Role',
-      'pill.teamA': 'TEAM A',
-      'pill.teamB': 'TEAM B',
-      'pill.teamC': 'TEAM C',
+      'pill.teamA': 'ALPHA',
+      'pill.teamB': 'BETA',
+      'pill.teamC': 'DELTA',
       'team.a.size': '12 (incl. Commander)',
       'team.b.size': '5 (incl. Commander)',
       'team.c.size': '3 (incl. Commander)',
       'team.a.role': 'Core — rally / attack / focused on defending <strong>CENTRAL VAULTS</strong>.',
-      'team.b.role': 'Supports <strong>TEAM A</strong> when needed; otherwise takes nearby <strong>LESSER VAULTS</strong>.',
+      'team.b.role': 'Supports <strong>ALPHA</strong> when needed; otherwise takes nearby <strong>LESSER VAULTS</strong>.',
       'team.c.role': 'Mobile — farthest vaults, flanking ambushes, reinforce where needed.',
 
       'h2.phases': 'Phases',
@@ -479,7 +799,7 @@
       'phase0.title': 'Occupy the nearest <strong>CENTRAL VAULT</strong>',
       'phase0.goal': '<strong>GOAL</strong> — get more fleets on the target central vault than any other guild.',
       'phase0.planLabel': '<strong>PLAN</strong>',
-      'phase0.step1': 'One or more participants of <strong>TEAM C</strong> grab the <strong>LESSER VAULT</strong> nearest the target central vault.',
+      'phase0.step1': 'One or more participants of <strong>DELTA</strong> grab the <strong>LESSER VAULT</strong> nearest the target central vault.',
       'phase0.step2': 'Everyone else moves directly to the central vault.',
       'phase0.step3': 'The lone participant(s) rejoin the central vault as soon as the lesser one is secured.',
       'alt.phase0': 'Phase 0: arrows from our outpost — one direct to central vault, one via the nearest lesser vault',
@@ -489,25 +809,48 @@
       'phase1.title': 'React to <strong>COMMANDER</strong> signals',
       'phase1.goal': '<strong>GOAL</strong> — occupy the next nearest <strong>LESSER VAULTS</strong> and adapt to enemy behaviour.',
       'phase1.postureLabel': '<strong>DEFAULT POSTURE</strong>',
-      'phase1.b1': '<span class="pill a">TEAM A</span> holds the central vault.',
-      'phase1.b2': '<span class="pill b">TEAM B</span> moves together to take nearby lesser vaults.',
-      'phase1.b3': '<span class="pill c">TEAM C</span> flexes — occupy, ambush, or reinforce as commanders direct.',
+      'phase1.b1': '<span class="pill a">ALPHA</span> holds the central vault.',
+      'phase1.b2': '<span class="pill b">BETA</span> moves together to take nearby lesser vaults.',
+      'phase1.b3': '<span class="pill c">DELTA</span> flexes — occupy, ambush, or reinforce as commanders direct.',
 
       'phase2.label': 'PHASE 2',
       'phase2.title': '<strong>AWAKENING</strong>',
       'phase2.b1': 'From <strong>10 MINUTES IN</strong>, 2 <strong>LESSER VAULTS</strong> and 1 <strong>CENTRAL VAULT</strong> periodically enter an <strong>AWAKENING STATE</strong>.',
       'phase2.b2': 'When the countdown ends, whoever holds the vault receives a <strong>LARGE POINT BURST</strong> — game-changing.',
       'phase2.b3': '<strong>PRIORITY</strong>: hold the majority of awakening vaults and protect them above non-awakening ones.',
-      'phase2.b4': '<strong>REPAIR MODULES</strong> spawn around awakening vaults — collect them to repair fleets.'
+      'phase2.b4': '<strong>REPAIR MODULES</strong> spawn around awakening vaults — collect them to repair fleets.',
+
+      'squadA.title': 'Squad One',
+      'squadB.title': 'Squad Two',
+      'sched.event': 'Event window (UTC)',
+      'sched.ready': 'Be ready by (UTC)',
+      'squad.main': 'Main participants',
+      'squad.subs': 'Substitutes',
+      'squad.subsNote': 'Join only <em>after</em> the event starts, once a main participant drops.',
+      'th.name': 'Name',
+      'th.power': 'Power',
+      'tag.cmd': 'Commander',
+      'count.alpha': '12 members',
+      'count.beta': '5 members',
+      'count.delta': '3 members',
+      'squad.intro': 'Each team reacts <strong>only</strong> to its own <strong>COMMANDER</strong>\'s signals. One chat group per team — <strong>3 GROUPS</strong> for this squad. Commanders are highlighted in the first row of each table.',
+      'desc.alpha': 'Core — holds the <strong>CENTRAL VAULT</strong> and absorbs pressure.',
+      'desc.beta': 'Supports <strong>ALPHA</strong> when needed; otherwise takes nearby <strong>LESSER VAULTS</strong>.',
+      'desc.delta': 'Mobile — farthest vaults, flanking ambushes, reinforce where needed.'
     },
     pt: {
       'doc.title': 'Shadowfront',
       'header.sub': 'Briefing de Batalha',
 
+      'tab.overview': 'Visão geral',
+      'tab.squadA': 'Esquadrão Um',
+      'tab.squadB': 'Esquadrão Dois',
+
       'h2.howItWorks': 'Como funciona',
       'hiw.b1': '4 <strong>GUILDAS</strong> competem pelo controle de <strong>COFRES</strong>, que dão pontos por segundo quando ocupados.',
       'hiw.b2': 'Cada guilda traz <strong>20 PARTICIPANTES</strong> + <strong>10 SUPLENTES</strong>. Suplentes só podem entrar <em>depois</em> que o evento começa, quando um participante principal cai.',
       'hiw.b3': 'Todos os 30 devem estar prontos <strong>30 MINUTOS</strong> antes do evento.',
+      'hiw.b7': 'Nossa guilda monta <strong>2 ESQUADRÕES</strong> em <strong>2 INSTÂNCIAS</strong> do evento — veja as abas <strong>ESQUADRÃO UM</strong> e <strong>ESQUADRÃO DOIS</strong> para escala e horários.',
       'hiw.b4': '10 <strong>COFRES</strong> no mapa: <strong>2 COFRES CENTRAIS</strong> (muitos pontos) e <strong>8 COFRES MENORES</strong> (poucos pontos).',
       'hiw.b5': '<strong>OCUPAÇÃO</strong>: a guilda com mais <strong>FROTAS</strong> num cofre tem uma <strong>TAXA DE OCUPAÇÃO</strong> maior e o toma. Um cofre ocupado tem <strong>PONTOS DE VIDA</strong> — zere-os para que ele volte a ficar livre.',
       'hiw.b6': 'O <strong>PVP</strong> está ativo. <strong>FROTAS</strong> não podem ser reparadas. Frotas destruídas reaparecem no nosso <strong>POSTO AVANÇADO</strong> com um bônus temporário de velocidade.',
@@ -535,24 +878,24 @@
       'strat.b3': '<strong>NÃO SE ESTIQUE DEMAIS</strong> — nunca ocupe muitos cofres ao mesmo tempo e nunca deixe participantes agirem sozinhos.',
       'strat.b4': '<strong>DEIXE OS INIMIGOS BRIGAREM</strong> — se duas outras guildas se enfrentarem, fique de fora e limpe os restos.',
       'strat.b5': '<strong>DISCIPLINA DE COFRE</strong> (vale para <strong>AVANÇAR</strong> e <strong>DEFENDER</strong>):<ul><li>Fique dentro do círculo do cofre.</li><li>Não persiga os inimigos para fora — espere eles entrarem, então ataque ou os afaste.</li></ul>',
-      'alt.defendEx': 'Exemplo de defesa: Comandante B sinaliza para defender um Cofre Menor, Time B intercepta',
-      'cap.defendEx': 'Exemplo de defesa — Comandante B sinaliza, Time B intercepta',
-      'alt.attackEx': 'Exemplo de ataque: Comandante C sinaliza para atacar um Cofre Menor, Time C ataca',
-      'cap.attackEx': 'Exemplo de ataque — Comandante C sinaliza, Time C ataca',
+      'alt.defendEx': 'Exemplo de defesa: Comandante Beta sinaliza para defender um Cofre Menor, Beta intercepta',
+      'cap.defendEx': 'Exemplo de defesa — Comandante Beta sinaliza, Beta intercepta',
+      'alt.attackEx': 'Exemplo de ataque: Comandante Delta sinaliza para atacar um Cofre Menor, Delta ataca',
+      'cap.attackEx': 'Exemplo de ataque — Comandante Delta sinaliza, Delta ataca',
 
       'h2.teams': 'Times',
-      'teams.intro': 'Cada time reage <strong>apenas</strong> aos sinais do seu próprio <strong>COMANDANTE</strong>. Um grupo de chat por time.',
+      'teams.intro': 'Cada time reage <strong>apenas</strong> aos sinais do seu próprio <strong>COMANDANTE</strong>. Um grupo de chat por time — <strong>6 GRUPOS</strong> no total (3 por esquadrão).',
       'th.team': 'Time',
       'th.size': 'Tamanho',
       'th.role': 'Função',
-      'pill.teamA': 'TIME A',
-      'pill.teamB': 'TIME B',
-      'pill.teamC': 'TIME C',
+      'pill.teamA': 'ALPHA',
+      'pill.teamB': 'BETA',
+      'pill.teamC': 'DELTA',
       'team.a.size': '12 (incl. Comandante)',
       'team.b.size': '5 (incl. Comandante)',
       'team.c.size': '3 (incl. Comandante)',
       'team.a.role': 'Núcleo — avança / ataca / focado em defender os <strong>COFRES CENTRAIS</strong>.',
-      'team.b.role': 'Apoia o <strong>TIME A</strong> quando preciso; caso contrário, toma <strong>COFRES MENORES</strong> próximos.',
+      'team.b.role': 'Apoia o <strong>ALPHA</strong> quando preciso; caso contrário, toma <strong>COFRES MENORES</strong> próximos.',
       'team.c.role': 'Móvel — cofres mais distantes, emboscadas pelo flanco, reforça onde for preciso.',
 
       'h2.phases': 'Fases',
@@ -560,7 +903,7 @@
       'phase0.title': 'Ocupar o <strong>COFRE CENTRAL</strong> mais próximo',
       'phase0.goal': '<strong>OBJETIVO</strong> — colocar mais frotas no cofre central alvo do que qualquer outra guilda.',
       'phase0.planLabel': '<strong>PLANO</strong>',
-      'phase0.step1': 'Um ou mais participantes do <strong>TIME C</strong> tomam o <strong>COFRE MENOR</strong> mais próximo do cofre central alvo.',
+      'phase0.step1': 'Um ou mais participantes do <strong>DELTA</strong> tomam o <strong>COFRE MENOR</strong> mais próximo do cofre central alvo.',
       'phase0.step2': 'Todos os outros vão direto para o cofre central.',
       'phase0.step3': 'O(s) participante(s) isolado(s) voltam para o cofre central assim que o menor estiver garantido.',
       'alt.phase0': 'Fase 0: setas saindo do nosso posto avançado — uma direta para o cofre central, outra pelo cofre menor mais próximo',
@@ -570,20 +913,39 @@
       'phase1.title': 'Reaja aos sinais dos <strong>COMANDANTES</strong>',
       'phase1.goal': '<strong>OBJETIVO</strong> — ocupar os próximos <strong>COFRES MENORES</strong> mais próximos e se adaptar ao comportamento inimigo.',
       'phase1.postureLabel': '<strong>POSTURA PADRÃO</strong>',
-      'phase1.b1': '<span class="pill a">TIME A</span> segura o cofre central.',
-      'phase1.b2': '<span class="pill b">TIME B</span> se move junto para tomar cofres menores próximos.',
-      'phase1.b3': '<span class="pill c">TIME C</span> se adapta — ocupa, embosca ou reforça conforme os comandantes orientarem.',
+      'phase1.b1': '<span class="pill a">ALPHA</span> segura o cofre central.',
+      'phase1.b2': '<span class="pill b">BETA</span> se move junto para tomar cofres menores próximos.',
+      'phase1.b3': '<span class="pill c">DELTA</span> se adapta — ocupa, embosca ou reforça conforme os comandantes orientarem.',
 
       'phase2.label': 'FASE 2',
       'phase2.title': '<strong>DESPERTAR</strong>',
       'phase2.b1': 'A partir de <strong>10 MINUTOS DE EVENTO</strong>, 2 <strong>COFRES MENORES</strong> e 1 <strong>COFRE CENTRAL</strong> entram periodicamente em um <strong>ESTADO DE DESPERTAR</strong>.',
       'phase2.b2': 'Quando a contagem termina, quem estiver com o cofre recebe uma <strong>GRANDE EXPLOSÃO DE PONTOS</strong> — decisiva.',
       'phase2.b3': '<strong>PRIORIDADE</strong>: segure a maioria dos cofres em despertar e proteja-os acima dos que não estão.',
-      'phase2.b4': '<strong>MÓDULOS DE REPARO</strong> aparecem em volta dos cofres em despertar — colete-os para reparar frotas.'
+      'phase2.b4': '<strong>MÓDULOS DE REPARO</strong> aparecem em volta dos cofres em despertar — colete-os para reparar frotas.',
+
+      'squadA.title': 'Esquadrão Um',
+      'squadB.title': 'Esquadrão Dois',
+      'sched.event': 'Janela do evento (UTC)',
+      'sched.ready': 'Pronto até (UTC)',
+      'squad.main': 'Participantes principais',
+      'squad.subs': 'Suplentes',
+      'squad.subsNote': 'Entram apenas <em>depois</em> que o evento começa, quando um participante principal cai.',
+      'th.name': 'Nome',
+      'th.power': 'Poder',
+      'tag.cmd': 'Comandante',
+      'count.alpha': '12 membros',
+      'count.beta': '5 membros',
+      'count.delta': '3 membros',
+      'squad.intro': 'Cada time reage <strong>apenas</strong> aos sinais do seu próprio <strong>COMANDANTE</strong>. Um grupo de chat por time — <strong>3 GRUPOS</strong> neste esquadrão. Os comandantes estão destacados na primeira linha de cada tabela.',
+      'desc.alpha': 'Núcleo — segura o <strong>COFRE CENTRAL</strong> e absorve a pressão.',
+      'desc.beta': 'Apoia o <strong>ALPHA</strong> quando preciso; caso contrário, toma <strong>COFRES MENORES</strong> próximos.',
+      'desc.delta': 'Móvel — cofres mais distantes, emboscadas pelo flanco, reforça onde for preciso.'
     }
   };
 
   const STORAGE_KEY = 'shadowfront-lang';
+  const TAB_STORAGE_KEY = 'shadowfront-tab';
   const HTML_LANG = { en: 'en-GB', pt: 'pt-BR' };
 
   function applyLang(lang) {
@@ -615,10 +977,38 @@
     return nav.startsWith('pt') ? 'pt' : 'en';
   }
 
+  function applyTab(name) {
+    const panels = document.querySelectorAll('.tab-panel');
+    const buttons = document.querySelectorAll('.tab-btn');
+    const ids = Array.from(panels).map(p => p.id.replace(/^tab-/, ''));
+    if (!ids.includes(name)) name = ids[0];
+    panels.forEach(p => p.classList.toggle('active', p.id === 'tab-' + name));
+    buttons.forEach(b => {
+      const active = b.dataset.tab === name;
+      b.classList.toggle('active', active);
+      b.setAttribute('aria-selected', active ? 'true' : 'false');
+    });
+    try { localStorage.setItem(TAB_STORAGE_KEY, name); } catch (_) {}
+    window.scrollTo({ top: 0, behavior: 'instant' in window ? 'instant' : 'auto' });
+  }
+
+  function detectInitialTab() {
+    try {
+      const stored = localStorage.getItem(TAB_STORAGE_KEY);
+      if (stored) return stored;
+    } catch (_) {}
+    return 'overview';
+  }
+
   document.querySelectorAll('.lang-btn').forEach(b => {
     b.addEventListener('click', () => applyLang(b.dataset.lang));
   });
+  document.querySelectorAll('.tab-btn').forEach(b => {
+    b.addEventListener('click', () => applyTab(b.dataset.tab));
+  });
+
   applyLang(detectInitialLang());
+  applyTab(detectInitialTab());
 </script>
 </body>
 </html>
